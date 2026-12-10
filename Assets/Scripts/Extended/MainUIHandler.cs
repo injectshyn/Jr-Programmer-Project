@@ -8,6 +8,7 @@ public class MainUIHandler : MonoBehaviour
 {
     public static MainUIHandler Instance { get; private set; }
     
+    
     public interface IUIInfoContent
     {
         string GetName();
@@ -51,8 +52,6 @@ public class MainUIHandler : MonoBehaviour
         foreach (var entry in m_ContentBuffer)
         {
             Sprite icon = null;
-            if (MainManager.Instance != null)
-                icon = MainManager.Instance.ResourceDatabase.GetItem(entry.ResourceId)?.Icone;
             
             InfoPopup.AddToContent(entry.Count, icon);
         }

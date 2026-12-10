@@ -7,6 +7,8 @@ public class MainManager : MonoBehaviour
 
     public static MainManager Instance; 
 
+    public ResourceDatabase ResourceDatabase;
+
     public Color TeamColor; // new variable declared
 
     private void Awake()
@@ -21,6 +23,7 @@ public class MainManager : MonoBehaviour
 
         Instance = this;
         DontDestroyOnLoad(gameObject);
+        ResourceDatabase.Init();
         LoadColor(); 
     }
 
